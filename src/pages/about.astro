@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="About | Jeremy Vizcaino">
+  <section class="shell py-16 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1 class="section-title">
+          Security Operations grounded in networking.
+        </h1>
+      </div>
+      <div class="space-y-6 text-lg leading-8 text-slate-300">
+        <p>
+          I’m Jeremy Vizcaino, a cybersecurity and networking professional based
+          in Long Island, New York. In my current MSP role, I investigate
+          endpoint alerts with ThreatDown EDR and Windows event logs, deploy
+          UniFi network infrastructure, configure site-to-site VPNs and firewall
+          rules, and administer Active Directory accounts, permissions, and
+          Group Policy.
+        </p>
+        <p>
+          I hold a bachelor’s degree in Technological Systems Management from
+          Stony Brook University, where I participated in the Cybersecurity
+          Club. I am pursuing a master’s degree in Cybersecurity at New York
+          Institute of Technology, with coursework in Applied Cryptography,
+          Governance, Risk, and Compliance, Algorithms and Data Structures, and
+          Network Security.
+        </p>
+        <p>
+          Earlier support roles added experience with Azure Active Directory,
+          Microsoft 365, SSO, MFA, VPN support, and ServiceNow workflows.
+          Alongside that professional experience, my home lab supports continued
+          development in SIEM monitoring, Detection Engineering, Threat Hunting,
+          network security, and automation.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="shell pb-20">
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        [
+          [
+            "Operations",
+            "MSP support, ThreatDown EDR investigations, Windows event analysis, and ServiceNow workflows.",
+          ],
+          [
+            "Networking",
+            "UniFi deployments, site-to-site VPNs, firewall rules, VLAN segmentation, and troubleshooting.",
+          ],
+          [
+            "Security direction",
+            "Detection Engineering, Threat Hunting, SIEM engineering, and security automation.",
+          ],
+        ].map(([title, copy]) => (
+          <div class="card">
+            <h2 class="font-semibold text-white">{title}</h2>
+            <p class="mt-3 text-sm leading-6 text-muted">{copy}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

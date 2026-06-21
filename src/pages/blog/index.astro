@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Blog | Jeremy Vizcaino"
+  ><section class="shell py-16 sm:py-24">
+    <p class="eyebrow">Field notes</p><h1 class="section-title">
+      Writing from the investigation queue.
+    </h1><p class="mt-5 max-w-2xl leading-7 text-muted">
+      Practical notes on detections, networks, lab operations, and the reasoning
+      behind technical decisions.
+    </p><div class="mt-12 divide-y divide-line border-y border-line">
+      {
+        posts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="group grid gap-3 py-7 sm:grid-cols-[9rem_1fr_auto] sm:items-center"
+          >
+            <>
+              <time class="font-mono text-xs text-muted">
+                {post.data.date.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "2-digit",
+                  year: "numeric",
+                })}
+              </time>
+              <div>
+                <>
+                  <h2 class="font-semibold text-white group-hover:text-signal">
+                    {post.data.title}
+                  </h2>
+                  <p class="mt-1 text-sm text-muted">{post.data.description}</p>
+                </>
+              </div>
+              <span class="text-signal">→</span>
+            </>
+          </a>
+        ))
+      }
+    </div>
+  </section></BaseLayout
+>

@@ -1,0 +1,173 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const featured = (await getCollection("projects")).find(
+  (project) => project.data.featured,
+);
+---
+
+<BaseLayout title="Jeremy Vizcaino | Cybersecurity Portfolio">
+  <section
+    class="shell grid min-h-[76vh] items-center gap-12 py-20 lg:grid-cols-[1.3fr_.7fr]"
+  >
+    <div>
+      <p class="eyebrow">
+        Cybersecurity & Network Engineering · Long Island, New York
+      </p>
+      <h1
+        class="mt-5 max-w-4xl text-5xl font-semibold tracking-[-0.04em] text-white sm:text-7xl"
+      >
+        Building secure networks.<br /><span class="text-slate-500"
+          >Developing better detections.</span
+        >
+      </h1>
+      <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">
+        I’m Jeremy Vizcaino, a cybersecurity and networking professional with
+        MSP experience across security investigations, identity administration,
+        and client infrastructure deployments.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/projects" class="button">View projects →</a><a
+          href="/resume"
+          class="button-secondary">View resume</a
+        >
+      </div>
+    </div>
+    <aside class="card font-mono text-sm" aria-label="Current focus">
+      <div class="flex items-center gap-2 border-b border-line pb-4">
+        <span class="h-2 w-2 rounded-full bg-signal"></span><span
+          class="text-slate-400">FOCUS: CAREER DEVELOPMENT</span
+        >
+      </div>
+      <dl class="mt-5 grid gap-5">
+        <div>
+          <dt class="text-xs text-muted">CURRENT FOCUS</dt><dd
+            class="mt-1 text-white"
+          >
+            CCNA · Wazuh · Active Directory Security · Detection Engineering
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">DEPLOYED STACK</dt><dd
+            class="mt-1 text-white"
+          >
+            OPNsense · Suricata · Sysmon · Wazuh · n8n
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">LEARNING ROADMAP</dt><dd
+            class="mt-1 text-white"
+          >
+            Threat Hunting · Security Automation · Network Engineering
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
+  <section class="border-y border-line bg-panel/30 py-20">
+    <div class="shell">
+      <p class="eyebrow">Core capabilities</p><h2 class="section-title">
+        Security work, end to end.
+      </h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {
+          [
+            [
+              "01",
+              "Security Operations",
+              "ThreatDown EDR investigations, Windows event analysis, Wazuh monitoring, and alert triage.",
+            ],
+            [
+              "02",
+              "Network Engineering",
+              "UniFi infrastructure, site-to-site VPNs, VLAN segmentation, firewall rules, and troubleshooting.",
+            ],
+            [
+              "03",
+              "Detection Engineering",
+              "Building toward repeatable, evidence-driven detection development and validation.",
+            ],
+            [
+              "04",
+              "Security Automation",
+              "Developing n8n workflows to support repeatable Security Operations.",
+            ],
+          ].map(([number, title, copy]) => (
+            <div class="card">
+              <>
+                <span class="font-mono text-xs text-signal">{number}</span>
+                <h3 class="mt-5 font-semibold text-white">{title}</h3>
+                <p class="mt-3 text-sm leading-6 text-muted">{copy}</p>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="shell py-20">
+    <p class="eyebrow">Certifications</p><h2 class="section-title">
+      Validated foundations.
+    </h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        [
+          [
+            "01",
+            "CompTIA Security+",
+            "Core security concepts, operations, architecture, and risk.",
+          ],
+          [
+            "02",
+            "CompTIA Network+",
+            "Networking concepts, infrastructure, operations, and troubleshooting.",
+          ],
+          [
+            "03",
+            "Certified Cyber Defender (CCD)",
+            "Practical defensive security and SOC investigation skills.",
+          ],
+        ].map(([number, title, copy]) => (
+          <div class="card">
+            <span class="font-mono text-xs text-signal">{number}</span>
+            <h3 class="mt-5 font-semibold text-white">{title}</h3>
+            <p class="mt-3 text-sm leading-6 text-muted">{copy}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  {
+    featured && (
+      <section class="border-t border-line py-20">
+        <div class="shell grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
+          <>
+            <div>
+              <>
+                <p class="eyebrow">Featured project</p>
+                <h2 class="section-title">
+                  Built to investigate, not just observe.
+                </h2>
+              </>
+            </div>
+            <a href={`/projects/${featured.id}`} class="card group block">
+              <>
+                <div class="flex flex-wrap gap-2">
+                  {featured.data.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+                <h3 class="mt-6 text-2xl font-semibold text-white group-hover:text-signal">
+                  {featured.data.title} →
+                </h3>
+                <p class="mt-3 max-w-2xl leading-7 text-muted">
+                  {featured.data.description}
+                </p>
+              </>
+            </a>
+          </>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Jeremy Vizcaino’s cybersecurity and Network Engineering portfolio, focused on network security, SIEM engineering, Detection Engineering, Security Operations, and Threat Hunting.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jeremy Vizcaino" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#080b10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#content"
+      class="fixed left-4 top-3 z-[60] -translate-y-20 rounded bg-signal px-4 py-2 font-bold text-ink focus:translate-y-0"
+      >Skip to content</a
+    >
+    <Header />
+    <main id="content"><slot /></main>
+    <Footer />
+  </body>
+</html>

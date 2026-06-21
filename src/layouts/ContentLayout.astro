@@ -1,0 +1,32 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+}
+const { title, description, date, tags } = Astro.props;
+---
+
+<BaseLayout title={`${title} | Jeremy Vizcaino`} description={description}>
+  <article class="shell py-16 sm:py-24">
+    <div class="max-w-3xl">
+      <p class="eyebrow">
+        Field Notes · {
+          date.toLocaleDateString("en-US", { month: "long", year: "numeric" })
+        }
+      </p>
+      <h1
+        class="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-6xl"
+      >
+        {title}
+      </h1>
+      <p class="mt-6 text-lg leading-8 text-slate-300">{description}</p>
+      <div class="mt-7 flex flex-wrap gap-2">
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </div>
+    <div class="prose-cyber mt-12 max-w-3xl"><slot /></div>
+  </article>
+</BaseLayout>

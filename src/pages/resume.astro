@@ -1,0 +1,241 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const skillGroups = [
+  {
+    category: "Security",
+    skills: [
+      "ThreatDown EDR",
+      "Windows event log analysis",
+      "Wazuh SIEM/XDR",
+      "Elastic SIEM",
+      "Suricata IDS",
+      "Sysmon telemetry",
+      "Wireshark",
+    ],
+  },
+  {
+    category: "Networking",
+    skills: [
+      "UniFi infrastructure deployments",
+      "Site-to-site VPNs",
+      "VLANs & network segmentation",
+      "Firewall rules",
+      "OPNsense administration",
+      "TCP/IP, DNS & DHCP",
+    ],
+  },
+  {
+    category: "Infrastructure",
+    skills: [
+      "Active Directory & Group Policy",
+      "Azure AD / Microsoft Entra ID",
+      "Microsoft 365",
+      "Windows Server & Windows 11",
+      "macOS support",
+      "Proxmox",
+    ],
+  },
+  {
+    category: "Automation",
+    skills: [
+      "n8n security automation",
+      "Microsoft Power Platform fundamentals",
+    ],
+  },
+];
+
+const experience = [
+  {
+    role: "L2 Support Engineer",
+    organization: "Madison IT Group",
+    dates: "September 2025 — Present",
+    bullets: [
+      "Investigate endpoint alerts and suspicious activity using ThreatDown EDR and Windows event logs.",
+      "Analyze Event Viewer data and system artifacts for anomalous processes and potential malware activity.",
+      "Deploy and configure UniFi firewalls, switches, and wireless access points.",
+      "Configure site-to-site VPNs, firewall rules, and network segmentation for client environments.",
+      "Administer Active Directory accounts, permissions, and Group Policy configurations.",
+    ],
+  },
+  {
+    role: "Apple Technical Support Representative",
+    organization: "Geekhampton",
+    dates: "June 2024 — September 2025",
+    bullets: [
+      "Delivered support for macOS systems and SaaS platforms.",
+      "Assisted with SSO deployments, MFA configuration, and certificate management.",
+      "Supported Microsoft 365 administration and Azure Active Directory identity management.",
+    ],
+  },
+  {
+    role: "Help Desk Analyst",
+    organization: "Zones LLC",
+    dates: "November 2024 — June 2025",
+    bullets: [
+      "Supported New York State agencies with networking, authentication, and application issues.",
+      "Administered Active Directory accounts and access permissions.",
+      "Supported VPN connectivity and MFA platforms including RSA SecurID and Okta.",
+      "Managed incidents and escalations through ServiceNow ticketing workflows.",
+    ],
+  },
+  {
+    role: "Help Desk Specialist",
+    organization: "Sea Tow International",
+    dates: "May 2023 — December 2023",
+    bullets: [
+      "Supported Windows systems, networking infrastructure, and SaaS applications.",
+      "Assisted with Active Directory administration and infrastructure troubleshooting.",
+      "Documented network environments and supported enterprise software deployments.",
+    ],
+  },
+];
+---
+
+<BaseLayout title="Resume | Jeremy Vizcaino">
+  <section class="shell py-16 sm:py-24">
+    <div
+      class="flex flex-col gap-6 border-b border-line pb-10 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <div>
+        <p class="eyebrow">Resume</p>
+        <h1 class="section-title">Jeremy Vizcaino</h1>
+        <p class="mt-3 text-muted">
+          Cybersecurity · Network Engineering · Security Operations
+        </p>
+      </div>
+      <a
+        href="mailto:jereviz@outlook.com?subject=Resume%20Request"
+        class="button-secondary">Request PDF résumé</a
+      >
+    </div>
+
+    <div class="grid gap-12 py-12 lg:grid-cols-[.65fr_1.35fr]">
+      <aside>
+        <h2
+          class="font-mono text-xs font-bold uppercase tracking-widest text-signal"
+        >
+          Technical skills
+        </h2>
+        <div class="mt-6 grid gap-7 sm:grid-cols-2 lg:grid-cols-1">
+          {
+            skillGroups.map((group) => (
+              <section>
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-white">
+                  {group.category}
+                </h3>
+                <ul class="mt-3 grid gap-3 text-sm text-slate-300">
+                  {group.skills.map((skill) => (
+                    <li class="border-b border-line pb-3">{skill}</li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </aside>
+
+      <div class="space-y-12">
+        <section>
+          <h2 class="text-xl font-semibold text-white">Professional Summary</h2>
+          <p class="mt-4 leading-7 text-slate-300">
+            Cybersecurity and networking professional with hands-on experience
+            in security monitoring, incident investigation, Active Directory
+            administration, and MSP infrastructure support. Currently pursuing a
+            Master of Science in Cybersecurity at New York Institute of
+            Technology while supporting client security and network operations.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-white">
+            Professional Experience
+          </h2>
+          <div class="mt-6 space-y-8">
+            {
+              experience.map((job) => (
+                <article class="border-l border-line pl-6">
+                  <p class="font-mono text-xs text-signal">{job.dates}</p>
+                  <h3 class="mt-2 font-semibold text-white">
+                    {job.role} · {job.organization}
+                  </h3>
+                  <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+                    {job.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-white">
+            Security Investigation Experience
+          </h2>
+          <ul
+            class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted"
+          >
+            <li>
+              Investigated simulated attacks using Elastic SIEM dashboards and
+              log queries.
+            </li>
+            <li>
+              Reviewed endpoint and network telemetry using Wazuh, Suricata,
+              Sysmon, and Wireshark.
+            </li>
+            <li>
+              Practiced PCAP analysis, memory forensics with Volatility 3, and
+              Windows artifact collection with KAPE and Zimmerman tools.
+            </li>
+            <li>
+              Investigated attack-chain and ransomware scenarios through
+              CyberDefenders SOC labs.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-white">Education</h2>
+          <div class="mt-5 space-y-7">
+            <div>
+              <h3 class="font-semibold text-white">
+                Master of Science in Cybersecurity
+              </h3>
+              <p class="mt-1 text-sm text-muted">
+                New York Institute of Technology · In progress
+              </p>
+              <p class="mt-3 text-sm leading-6 text-muted">
+                Coursework: Applied Cryptography; Governance, Risk, and
+                Compliance; Algorithms and Data Structures; Network Security.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-semibold text-white">
+                Bachelor of Science in Technological Systems Management
+              </h3>
+              <p class="mt-1 text-sm text-muted">
+                Stony Brook University · May 2024
+              </p>
+              <p class="mt-3 text-sm leading-6 text-muted">
+                Computer Science specialization and member of the Stony Brook
+                University Cybersecurity Club.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-white">Certifications</h2>
+          <ul class="mt-4 list-disc space-y-2 pl-5 text-muted">
+            <li>CompTIA Security+</li>
+            <li>CompTIA Network+</li>
+            <li>Certified Cyber Defender (CCD)</li>
+            <li>Microsoft Certified: Power Platform Fundamentals</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
