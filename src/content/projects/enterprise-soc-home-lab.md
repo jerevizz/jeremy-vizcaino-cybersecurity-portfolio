@@ -91,6 +91,84 @@ Kali Linux provides the attack simulation platform on VLAN 40. Keeping attack in
 - Segmentation improves isolation but introduces operational dependencies across VLAN tagging, DHCP, DNS, routing, and firewall policy that must be documented and tested together.
 - Combining Sysmon endpoint telemetry with Suricata network alerts provides more investigative context than relying on either telemetry source alone.
 
+## Operational Evidence
+
+The screenshots below document the currently deployed virtualization, network segmentation, switching, intrusion detection, and server hardware. Select an image to open the full-resolution view.
+
+<div class="evidence-grid">
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/proxmox-inventory.png" target="_blank" rel="noopener" aria-label="Open the full-resolution Proxmox virtualization inventory screenshot">
+      <img src="/images/soc-home-lab/evidence/proxmox-inventory.png" alt="Proxmox VE inventory showing the T440 node and Active Directory, Windows workstation, SIEM, and Kali virtual machines." width="2551" height="1269" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>Proxmox Virtualization Inventory</strong>
+      <span>Proxmox VE hosting lab workloads including Active Directory, Windows workstation, Kali attack simulation, and Wazuh monitoring systems.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/opnsense-suricata-alerts.png" target="_blank" rel="noopener" aria-label="Open the full-resolution OPNsense Suricata IDS alerts screenshot">
+      <img src="/images/soc-home-lab/evidence/opnsense-suricata-alerts.png" alt="OPNsense Suricata alerts table showing network scan and suspicious DNS alerts on monitored interfaces." width="2556" height="1368" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>OPNsense Suricata IDS Alerts</strong>
+      <span>Suricata running on OPNsense generating IDS alerts from monitored network traffic, including scan and suspicious DNS activity.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/unifi-networks-vlans.png" target="_blank" rel="noopener" aria-label="Open the full-resolution UniFi VLAN and wireless segmentation screenshot">
+      <img src="/images/soc-home-lab/evidence/unifi-networks-vlans.png" alt="UniFi Network settings showing wireless networks and VLAN mappings for management, home, guest, IoT, workstation, and server networks." width="2551" height="1279" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>UniFi VLAN and Wireless Segmentation</strong>
+      <span>UniFi Network configuration showing segmented wireless and network mappings for management, home, guest, IoT, workstation, and server VLANs.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/unifi-device-inventory.png" target="_blank" rel="noopener" aria-label="Open the full-resolution UniFi managed device inventory screenshot">
+      <img src="/images/soc-home-lab/evidence/unifi-device-inventory.png" alt="UniFi managed device inventory listing two switches, two wireless access points, and a Cloud Key." width="2554" height="1270" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>UniFi Managed Device Inventory</strong>
+      <span>Managed UniFi switching, wireless access points, and Cloud Key infrastructure used for centralized network administration.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/unifi-core-switch-ports.png" target="_blank" rel="noopener" aria-label="Open the full-resolution UniFi core switch port mapping screenshot">
+      <img src="/images/soc-home-lab/evidence/unifi-core-switch-ports.png" alt="UniFi core switch port map showing the upstairs switch uplink, U6 Mesh access point, MagicJack, Cloud Key, and OPNsense uplink." width="2556" height="1347" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>UniFi Core Switch Port Mapping</strong>
+      <span>Core switch port view showing uplinks, PoE devices, Cloud Key connectivity, MagicJack, and OPNsense firewall uplink.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/unifi-upstairs-switch-ports.png" target="_blank" rel="noopener" aria-label="Open the full-resolution UniFi upstairs switch port mapping screenshot">
+      <img src="/images/soc-home-lab/evidence/unifi-upstairs-switch-ports.png" alt="UniFi upstairs switch port map showing Cisco Catalyst, T440 server, U6+ access point, SPAN test port, iDRAC, and MoCA uplink connections." width="2556" height="1353" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>UniFi Upstairs Switch Port Mapping</strong>
+      <span>Upstairs switch port view showing Cisco Catalyst lab switch, Dell PowerEdge T440 server, U6+ access point, iDRAC management, MoCA uplink, and SPAN testing port.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/idrac-hardware-memory.png" target="_blank" rel="noopener" aria-label="Open the full-resolution Dell iDRAC hardware overview screenshot">
+      <img src="/images/soc-home-lab/evidence/idrac-hardware-memory.png" alt="Dell iDRAC memory overview for the PowerEdge T440 showing installed memory capacity and DIMM details." width="2559" height="1266" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>Dell iDRAC Hardware Overview</strong>
+      <span>Dell iDRAC hardware management view showing the PowerEdge T440 platform used as the primary Proxmox compute host.</span>
+    </figcaption>
+  </figure>
+</div>
+
+Wazuh dashboard evidence remains planned future content and is not included in the current evidence set.
+
 ## Future Improvements
 
 - Add Zeek as a network visibility enhancement.

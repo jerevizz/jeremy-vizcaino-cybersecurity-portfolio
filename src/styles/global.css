@@ -85,6 +85,28 @@
   .prose-cyber .architecture-figure figcaption {
     @apply px-2 py-3 text-sm leading-6 text-muted;
   }
+  .prose-cyber .evidence-grid {
+    width: min(72rem, calc(100vw - 2.5rem));
+    @apply mt-8 grid gap-6;
+  }
+  .prose-cyber .evidence-card {
+    @apply overflow-hidden rounded-xl border border-line bg-panel/70;
+  }
+  .prose-cyber .evidence-card a {
+    @apply block;
+  }
+  .prose-cyber .evidence-card img {
+    @apply block h-auto w-full border-b border-line;
+  }
+  .prose-cyber .evidence-card figcaption {
+    @apply p-5;
+  }
+  .prose-cyber .evidence-card figcaption strong {
+    @apply block text-base font-semibold text-white;
+  }
+  .prose-cyber .evidence-card figcaption span {
+    @apply mt-2 block text-sm leading-6 text-muted;
+  }
   .prose-cyber table {
     @apply mt-6 w-full border-collapse text-left text-sm;
   }
@@ -97,7 +119,8 @@
 }
 
 @media (min-width: 640px) {
-  .prose-cyber .architecture-figure {
+  .prose-cyber .architecture-figure,
+  .prose-cyber .evidence-grid {
     width: min(72rem, calc(100vw - 4rem));
   }
 }
