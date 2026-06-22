@@ -22,7 +22,7 @@ Wazuh is the primary SIEM/XDR platform. Sysmon provides detailed Windows endpoin
 ## Technical Architecture
 
 <figure class="architecture-figure">
-  <img src="/images/projects/soc-home-lab-technical-deep-dive.png" alt="Technical SOC home lab architecture showing management addressing, Proxmox virtual machines, VLANs 10 through 70, MoCA and UniFi network paths, telemetry flows into Wazuh, Kali detection validation, and future technologies marked as not deployed." width="2113" height="1410" loading="lazy" decoding="async" />
+  <img src="/images/projects/soc-home-lab-technical-deep-dive.png" alt="Technical SOC home lab architecture showing the Core Switch reaching the Upstairs Switch over a MoCA uplink, with the Dell PowerEdge T440, iDRAC, U6+ access point, and Cisco Catalyst CCNA practice switch connected upstairs, alongside VLANs, Wazuh telemetry, detection validation, and future technologies marked as not deployed." width="2026" height="1337" loading="lazy" decoding="async" />
   <figcaption>Technical view of management addressing, VLAN segmentation, workloads, physical network paths, telemetry flow, and the not-yet-deployed roadmap.</figcaption>
 </figure>
 
