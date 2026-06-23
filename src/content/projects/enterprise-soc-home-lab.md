@@ -95,6 +95,8 @@ Kali Linux provides the attack simulation platform on VLAN 40. Keeping attack in
 
 The screenshots below document the currently deployed virtualization, network segmentation, switching, intrusion detection, and server hardware. Select an image to open the full-resolution view.
 
+The Wazuh SOC Overview and Network Security dashboards were built from Wazuh alert indexes containing Windows and Sysmon endpoint events, OPNsense firewall events, and Suricata network IDS telemetry. They provide focused views for reviewing alert volume, endpoint activity, network signatures, and the systems generating security events.
+
 <div class="evidence-grid">
   <figure class="evidence-card">
     <a href="/images/soc-home-lab/evidence/proxmox-inventory.png" target="_blank" rel="noopener" aria-label="Open the full-resolution Proxmox virtualization inventory screenshot">
@@ -113,6 +115,26 @@ The screenshots below document the currently deployed virtualization, network se
     <figcaption>
       <strong>OPNsense Suricata IDS Alerts</strong>
       <span>Suricata running on OPNsense generating IDS alerts from monitored network traffic, including scan and suspicious DNS activity.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/overview_wazuh_dashboard.png" target="_blank" rel="noopener" aria-label="Open the full-resolution Wazuh SOC Overview dashboard screenshot">
+      <img src="/images/soc-home-lab/evidence/overview_wazuh_dashboard.png" alt="Wazuh SOC Overview dashboard displaying alert totals, alerts over time, rule level distribution, top rule descriptions, and top alerting agents." width="2557" height="1348" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>Wazuh SOC Overview Dashboard</strong>
+      <span>Wazuh SOC Overview dashboard showing alert totals, alert timeline, rule level distribution, top rule descriptions, and top alerting agents.</span>
+    </figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <a href="/images/soc-home-lab/evidence/suricata_wazuh_dashboard.png" target="_blank" rel="noopener" aria-label="Open the full-resolution Wazuh Network Security dashboard screenshot">
+      <img src="/images/soc-home-lab/evidence/suricata_wazuh_dashboard.png" alt="Wazuh Network Security dashboard displaying Suricata alert trends, signatures, source and destination IP addresses, destination ports, severity, and alert categories." width="2554" height="1345" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>
+      <strong>Wazuh Network Security Dashboard</strong>
+      <span>Wazuh Network Security dashboard showing Suricata alert trends, top signatures, source/destination IPs, destination ports, severity, and alert categories.</span>
     </figcaption>
   </figure>
 
@@ -166,8 +188,6 @@ The screenshots below document the currently deployed virtualization, network se
     </figcaption>
   </figure>
 </div>
-
-Wazuh dashboard evidence remains planned future content and is not included in the current evidence set.
 
 ## Future Improvements
 
