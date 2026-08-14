@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1600" viewBox="0 0 2000 1600" role="img" aria-labelledby="title description">
+  <title id="title">SOC Home Lab Technical Deep Dive</title>
+  <desc id="description">Current technical architecture showing OPNsense interfaces and services, the Cisco Catalyst 3750X core, MoCA and UniFi paths, Proxmox workloads, VLANs, secured DNS and NTP, Wazuh telemetry, LOG01 syslog collection, and future technologies clearly marked as not deployed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#cbd5e1" /></marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#22d3ee" /></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c084fc" /></marker>
+    <style>
+      .bg { fill: #0b0f14; }
+      .panel { fill: #101720; stroke: #334155; stroke-width: 2; }
+      .edge { fill: #25191b; stroke: #fb7185; stroke-width: 3; }
+      .network { fill: #10232b; stroke: #22d3ee; stroke-width: 3; }
+      .compute { fill: #17201b; stroke: #a3be8c; stroke-width: 3; }
+      .monitor { fill: #171b2a; stroke: #c084fc; stroke-width: 3; }
+      .service { fill: #1b2028; stroke: #7dd3fc; stroke-width: 2; }
+      .vlan { fill: #1b2028; stroke: #f3cc7a; stroke-width: 2; }
+      .future { fill: #15191f; stroke: #64748b; stroke-width: 2; stroke-dasharray: 10 8; }
+      .line { fill: none; stroke: #cbd5e1; stroke-width: 3; marker-end: url(#arrow); }
+      .line-cyan { fill: none; stroke: #22d3ee; stroke-width: 3; marker-end: url(#arrow-cyan); }
+      .line-purple { fill: none; stroke: #c084fc; stroke-width: 3; marker-end: url(#arrow-purple); }
+      .line-dashed { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 9 7; marker-end: url(#arrow); }
+      .title { fill: #f8fafc; font: 700 43px "Segoe UI", Arial, sans-serif; letter-spacing: 1px; }
+      .subtitle { fill: #94a3b8; font: 400 19px "Segoe UI", Arial, sans-serif; }
+      .section { fill: #5eead4; font: 700 20px "Segoe UI", Arial, sans-serif; letter-spacing: 1px; }
+      .section-gold { fill: #f3cc7a; font: 700 20px "Segoe UI", Arial, sans-serif; letter-spacing: 1px; }
+      .section-purple { fill: #d8b4fe; font: 700 20px "Segoe UI", Arial, sans-serif; letter-spacing: 1px; }
+      .label { fill: #f8fafc; font: 700 22px "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+      .small { fill: #cbd5e1; font: 400 15px "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+      .tiny { fill: #94a3b8; font: 400 13px "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+      .left { fill: #cbd5e1; font: 400 15px "Segoe UI", Arial, sans-serif; }
+      .note { fill: #94a3b8; font: 500 13px "Segoe UI", Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="2000" height="1600" />
+  <text class="title" x="38" y="58">SOC HOME LAB — TECHNICAL DEEP DIVE</text>
+  <text class="subtitle" x="40" y="92">Verified current architecture · lab.viz-security.net · OPNsense configuration dated August 13, 2026</text>
+
+  <rect class="panel" x="55" y="130" width="320" height="105" rx="14" />
+  <text class="label" x="215" y="170">Optimum Fiber</text>
+  <text class="small" x="215" y="198">ONT · bridged gateway · Wi-Fi off</text>
+  <path class="line" d="M375 183 H445" />
+
+  <rect class="edge" x="445" y="115" width="540" height="140" rx="16" />
+  <text class="label" x="715" y="151">OPNsense · Intel N100 Appliance</text>
+  <text class="small" x="715" y="179">fw01.lab.viz-security.net · MGMT 10.10.10.1</text>
+  <text class="small" x="715" y="205">4× Intel i226-V 2.5 GbE · 16 GB DDR5 · NVMe</text>
+  <text class="tiny" x="715" y="231">WAN DHCP · VLAN trunk on igc0 · routing, NAT, firewall policy</text>
+  <path class="line" d="M985 183 H1055" />
+
+  <rect class="network" x="1055" y="115" width="540" height="140" rx="16" />
+  <text class="label" x="1325" y="151">Cisco Catalyst 3750X Core</text>
+  <text class="small" x="1325" y="179">core-sw01.lab.viz-security.net · 10.10.10.76</text>
+  <text class="small" x="1325" y="205">802.1Q trunks · PVST/RSTP · Layer 2 hardening</text>
+  <text class="tiny" x="1325" y="231">OPNsense remains the inter-VLAN gateway and policy point</text>
+
+  <rect class="panel" x="1640" y="115" width="310" height="140" rx="16" />
+  <text class="section" x="1665" y="149">STATE LEGEND</text>
+  <circle cx="1675" cy="180" r="7" fill="#5eead4" /><text class="left" x="1695" y="185">Deployed / verified</text>
+  <circle cx="1675" cy="211" r="7" fill="#f3cc7a" /><text class="left" x="1695" y="216">In progress / expanding</text>
+  <line x1="1668" y1="237" x2="1692" y2="237" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5" /><text class="left" x="1702" y="242">Roadmap / not deployed</text>
+
+  <path class="line" d="M1325 255 V305 H320 V350" />
+  <path class="line" d="M1325 255 V305 H1035 V350" />
+  <path class="line" d="M1325 255 V305 H1715 V350" />
+
+  <rect class="panel" x="40" y="350" width="570" height="520" rx="18" />
+  <text class="section" x="65" y="386">CORE-CONNECTED INFRASTRUCTURE</text>
+  <rect class="network" x="80" y="420" width="490" height="92" rx="12" />
+  <text class="label" x="325" y="456">UniFi Switch Lite 8 PoE</text>
+  <text class="small" x="325" y="483">usw01.lab.viz-security.net · 10.10.10.63</text>
+  <path class="line-cyan" d="M325 512 V558" />
+  <rect class="service" x="70" y="558" width="240" height="90" rx="11" />
+  <text class="label" x="190" y="594">Cloud Key Gen2</text>
+  <text class="small" x="190" y="620">cloudkey01 · 10.10.10.60</text>
+  <rect class="service" x="340" y="558" width="240" height="90" rx="11" />
+  <text class="label" x="460" y="594">UniFi U6 Mesh</text>
+  <text class="small" x="460" y="620">ap01 · 10.10.10.61</text>
+  <rect class="service" x="70" y="690" width="510" height="135" rx="12" />
+  <text class="label" x="325" y="728">Wireless Segmentation</text>
+  <text class="small" x="325" y="758">Viz-LAN → HOME · Viz-IoT → IOT · Viz-Guest → GUEST</text>
+  <text class="small" x="325" y="786">U6+ · U6 Mesh · U6-LR owned / placement flexible</text>
+  <text class="tiny" x="325" y="811">mDNS selectively repeated between HOME and IOT</text>
+
+  <rect class="panel" x="640" y="350" width="800" height="520" rx="18" />
+  <text class="section" x="665" y="386">MOCA BACKBONE / UPSTAIRS INFRASTRUCTURE</text>
+  <rect class="service" x="675" y="420" width="210" height="82" rx="11" />
+  <text class="label" x="780" y="452">goCoax</text>
+  <text class="small" x="780" y="478">MA2500D · 2.5 GbE</text>
+  <path class="line" d="M885 461 H930" />
+  <rect class="network" x="930" y="410" width="470" height="102" rx="12" />
+  <text class="label" x="1165" y="448">UniFi Upstairs Switch Lite 8 PoE</text>
+  <text class="small" x="1165" y="477">usw02.lab.viz-security.net · 10.10.10.64</text>
+  <text class="tiny" x="1165" y="499">MoCA uplink from the core path</text>
+
+  <path class="line" d="M1165 512 V555 H760 V590" />
+  <path class="line" d="M1165 512 V590" />
+  <path class="line" d="M1165 512 V555 H1330 V590" />
+
+  <rect class="compute" x="675" y="590" width="280" height="105" rx="12" />
+  <text class="label" x="815" y="626">Dell PowerEdge T440</text>
+  <text class="small" x="815" y="653">Proxmox VE · pve01 · 10.10.10.10</text>
+  <text class="tiny" x="815" y="678">Mirrored HDD/SSD + NVMe storage</text>
+
+  <rect class="service" x="990" y="590" width="250" height="105" rx="12" />
+  <text class="label" x="1115" y="626">Dell iDRAC</text>
+  <text class="small" x="1115" y="653">idrac01 · 10.10.10.80</text>
+  <text class="tiny" x="1115" y="678">Out-of-band management</text>
+
+  <rect class="network" x="1275" y="590" width="130" height="105" rx="12" />
+  <text class="label" x="1340" y="624">U6+</text>
+  <text class="small" x="1340" y="651">ap02</text>
+  <text class="tiny" x="1340" y="677">10.10.10.62</text>
+
+  <rect class="network" x="675" y="730" width="300" height="100" rx="12" />
+  <text class="label" x="825" y="766">Catalyst 2960C</text>
+  <text class="small" x="825" y="793">sw01 · 10.10.10.75 · CCNA lab</text>
+  <text class="tiny" x="825" y="816">VLANs · trunks · STP · EtherChannel</text>
+
+  <rect class="compute" x="1005" y="730" width="400" height="100" rx="12" />
+  <text class="label" x="1205" y="763">Proxmox Workloads</text>
+  <text class="small" x="1205" y="789">DC01 · WS01 · Kali · Wazuh · LOG01</text>
+  <text class="tiny" x="1205" y="814">AD, endpoint testing, attack simulation, monitoring, logs</text>
+  <path class="line" d="M815 695 V715 H1205 V730" />
+
+  <rect class="panel" x="1470" y="350" width="490" height="520" rx="18" />
+  <text class="section-gold" x="1495" y="386">VLAN GATEWAYS ON OPNsense</text>
+  <rect class="vlan" x="1510" y="420" width="410" height="48" rx="8" /><text class="small" x="1715" y="450">VLAN 10 · MGMT · 10.10.10.1/24</text>
+  <rect class="vlan" x="1510" y="480" width="410" height="48" rx="8" /><text class="small" x="1715" y="510">VLAN 20 · SERVERS · 10.10.20.1/24</text>
+  <rect class="vlan" x="1510" y="540" width="410" height="48" rx="8" /><text class="small" x="1715" y="570">VLAN 30 · WORKSTATIONS · 10.10.30.1/24</text>
+  <rect class="vlan" x="1510" y="600" width="410" height="48" rx="8" /><text class="small" x="1715" y="630">VLAN 40 · ATTACK · 10.10.40.1/24</text>
+  <rect class="vlan" x="1510" y="660" width="410" height="48" rx="8" /><text class="small" x="1715" y="690">VLAN 50 · HOME · 10.10.50.1/24</text>
+  <rect class="vlan" x="1510" y="720" width="410" height="48" rx="8" /><text class="small" x="1715" y="750">VLAN 60 · GUEST · 10.10.60.1/24</text>
+  <rect class="vlan" x="1510" y="780" width="410" height="48" rx="8" /><text class="small" x="1715" y="810">VLAN 70 · IOT · 10.10.70.1/24</text>
+
+  <rect class="panel" x="40" y="910" width="1210" height="270" rx="18" />
+  <text class="section" x="65" y="947">NETWORK SERVICES &amp; ROLE-BASED NAMING</text>
+  <rect class="service" x="75" y="980" width="350" height="155" rx="12" />
+  <text class="label" x="250" y="1017">Kea DHCP</text>
+  <text class="small" x="250" y="1045">VLAN-local gateway, DNS, and NTP options</text>
+  <text class="small" x="250" y="1072">Domain + search: lab.viz-security.net</text>
+  <text class="tiny" x="250" y="1100">Validated across VLAN 10–70 scopes</text>
+  <rect class="service" x="450" y="980" width="390" height="155" rx="12" />
+  <text class="label" x="645" y="1017">Unbound DNS</text>
+  <text class="small" x="645" y="1045">Local overrides · caching · DNSSEC</text>
+  <text class="small" x="645" y="1072">Quad9 DoT · 9.9.9.9 / 149.112.112.112:853</text>
+  <text class="tiny" x="645" y="1100">AD DNS requirements remain a separate concern</text>
+  <rect class="service" x="865" y="980" width="350" height="155" rx="12" />
+  <text class="label" x="1040" y="1017">Centralized NTP</text>
+  <text class="small" x="1040" y="1045">OPNsense gateway per VLAN</text>
+  <text class="small" x="1040" y="1072">Cisco switch synchronization validated</text>
+  <text class="tiny" x="1040" y="1100">Internal fallback; no Stratum-1 claim</text>
+
+  <rect class="future" x="1280" y="910" width="680" height="270" rx="18" />
+  <text class="section-gold" x="1305" y="947">ROADMAP — NOT DEPLOYED</text>
+  <rect class="future" x="1320" y="980" width="185" height="62" rx="9" /><text class="small" x="1412" y="1017">Zeek</text>
+  <rect class="future" x="1520" y="980" width="185" height="62" rx="9" /><text class="small" x="1612" y="1017">Microsoft Sentinel</text>
+  <rect class="future" x="1720" y="980" width="200" height="62" rx="9" /><text class="small" x="1820" y="1017">OpenCTI / MISP</text>
+  <rect class="future" x="1320" y="1060" width="185" height="62" rx="9" /><text class="small" x="1412" y="1097">Sigma detections</text>
+  <rect class="future" x="1520" y="1060" width="185" height="62" rx="9" /><text class="small" x="1612" y="1097">SSO / PKI</text>
+  <rect class="future" x="1720" y="1060" width="200" height="62" rx="9" /><text class="small" x="1820" y="1097">Broader automation</text>
+
+  <rect class="panel" x="40" y="1220" width="1920" height="330" rx="20" />
+  <text class="section-purple" x="65" y="1258">SECURITY TELEMETRY, VALIDATION &amp; CENTRALIZED LOGGING</text>
+
+  <rect class="service" x="75" y="1300" width="255" height="92" rx="11" />
+  <text class="label" x="202" y="1335">Windows / Sysmon</text>
+  <text class="small" x="202" y="1363">DC01 + WS01 telemetry</text>
+  <rect class="edge" x="75" y="1420" width="255" height="92" rx="11" />
+  <text class="label" x="202" y="1455">OPNsense / Suricata</text>
+  <text class="small" x="202" y="1483">Firewall + IDS telemetry</text>
+
+  <path class="line-purple" d="M330 1346 H520" />
+  <path class="line-purple" d="M330 1466 H430 V1368 H520" />
+  <rect class="monitor" x="520" y="1310" width="350" height="160" rx="14" />
+  <text class="label" x="695" y="1353">Wazuh</text>
+  <text class="small" x="695" y="1382">Current direct integrations</text>
+  <text class="small" x="695" y="1410">Authentication · processes · PowerShell</text>
+  <text class="tiny" x="695" y="1438">Endpoint activity · service installs · IDS alerts</text>
+
+  <rect class="service" x="930" y="1300" width="260" height="92" rx="11" />
+  <text class="label" x="1060" y="1335">Infrastructure Sources</text>
+  <text class="small" x="1060" y="1363">Onboarding expands by source</text>
+  <path class="line-cyan" d="M1190 1346 H1280" />
+  <rect class="compute" x="1280" y="1285" width="350" height="125" rx="14" />
+  <text class="label" x="1455" y="1325">LOG01 · 10.10.20.15</text>
+  <text class="small" x="1455" y="1353">rsyslog · TCP/UDP 514</text>
+  <text class="tiny" x="1455" y="1380">/srv/log/remote/&lt;source-IP&gt;/syslog.log</text>
+
+  <path class="line-dashed" d="M1280 1435 H870" />
+  <text class="note" x="920" y="1458">LOG01 → Wazuh integration remains in progress</text>
+
+  <rect class="edge" x="1700" y="1285" width="215" height="125" rx="14" />
+  <text class="label" x="1807" y="1325">Kali / ATTACK</text>
+  <text class="small" x="1807" y="1353">Controlled testing</text>
+  <text class="tiny" x="1807" y="1380">Visibility + detection validation</text>
+  <path class="line-purple" d="M1700 1470 H870" />
+  <text class="note" x="1505" y="1492">Controlled events → Wazuh investigation</text>
+</svg>

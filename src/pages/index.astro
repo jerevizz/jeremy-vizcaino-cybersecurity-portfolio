@@ -51,7 +51,7 @@ const featured = (await getCollection("projects")).find(
           <dt class="text-xs text-muted">DEPLOYED STACK</dt><dd
             class="mt-1 text-white"
           >
-            OPNsense · Suricata · Sysmon · Wazuh · n8n
+            OPNsense · Wazuh · Sysmon · Suricata · rsyslog
           </dd>
         </div>
         <div>
@@ -89,8 +89,8 @@ const featured = (await getCollection("projects")).find(
             ],
             [
               "04",
-              "Security Automation",
-              "Developing n8n workflows to support repeatable Security Operations.",
+              "Log Pipeline Engineering",
+              "Centralized rsyslog collection, source attribution, retention controls, and service validation.",
             ],
           ].map(([number, title, copy]) => (
             <div class="card">

@@ -5,16 +5,17 @@ A static portfolio built with Astro, Tailwind CSS, and Markdown content collecti
 ## Local development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Open `http://localhost:4321`. Format and validate the production build:
 
 ```bash
-npm run format
-npm run build
-npm run preview
+pnpm run format
+pnpm run check
+pnpm run build
+pnpm run preview
 ```
 
 Project Markdown lives in `src/content/projects/`; blog Markdown lives in `src/content/blog/`. Frontmatter schemas are defined in `src/content.config.ts`.
@@ -27,7 +28,7 @@ Cloudflare Pages is the primary deployment target. The project builds as a stand
 2. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
 3. Select the repository and use:
    - Framework preset: **Astro**
-   - Build command: `npm run build`
+   - Build command: `pnpm run build`
    - Build output directory: `dist`
    - Node version: `22` (set `NODE_VERSION=22` if needed)
 4. Deploy and attach the custom domain in the Pages project settings.

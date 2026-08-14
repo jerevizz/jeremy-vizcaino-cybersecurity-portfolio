@@ -11,6 +11,10 @@ const {
   title,
   description = "Jeremy Vizcaino’s cybersecurity and Network Engineering portfolio, focused on network security, SIEM engineering, Detection Engineering, Security Operations, and Threat Hunting.",
 } = Astro.props;
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url.origin,
+);
 ---
 
 <!doctype html>
@@ -23,8 +27,10 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jeremy Vizcaino" />
+    <meta property="og:url" content={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#080b10" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
   </head>
